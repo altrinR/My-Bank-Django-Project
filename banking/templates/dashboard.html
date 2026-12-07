@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyBank Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+        }
+
+        header {
+            background: #163f7a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            position: relative;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: #163f7a;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        h2 {
+            color: #163f7a;
+        }
+
+        .summary {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .summary-box {
+            flex: 1;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 6px #ddd;
+        }
+
+        .summary-box h3 {
+            font-size: 16px;
+        }
+
+        .summary-box p {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .deposit {
+            color: green;
+        }
+
+        .withdraw {
+            color: red;
+        }
+
+        .balance {
+            color: #163f7a;
+        }
+
+        .service-link {
+            display: block;
+            background: #f0f4f8;
+            color: #163f7a;
+            text-decoration: none;
+            padding: 14px;
+            margin-top: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .service-link:hover {
+            background: #dce8f8;
+        }
+
+        @media(max-width: 650px) {
+            .summary {
+                flex-direction: column;
+            }
+
+            .logout-btn {
+                position: static;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="{% url 'logout' %}" class="logout-btn">
+        Logout
+    </a>
+
+    <h1>MyBank Dashboard</h1>
+
+    <p>Welcome, {{ username }}!</p>
+
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Account Details</h2>
+
+        <p>Account Holder: {{ username }}</p>
+
+        <p>Account Status: Active</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Account Summary</h2>
+
+        <div class="summary">
+
+            <div class="summary-box">
+                <h3>Total Deposit</h3>
+                <p class="deposit">
+                    ₹{{ total_deposit }}
+                </p>
+            </div>
+
+            <div class="summary-box">
+                <h3>Total Withdraw</h3>
+                <p class="withdraw">
+                    ₹{{ total_withdraw }}
+                </p>
+            </div>
+
+            <div class="summary-box">
+                <h3>Current Balance</h3>
+                <p class="balance">
+                    ₹{{ current_balance }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Banking Services</h2>
+
+        <a href="{% url 'view_balance' %}" class="service-link">
+            View Balance
+        </a>
+
+        <a href="{% url 'deposit' %}" class="service-link">
+            Deposit Money
+        </a>
+
+        <a href="/withdraw/" class="service-link">
+            Withdraw Money
+        </a>
+
+        <a href="{% url 'transaction_history' %}"
+           class="service-link">
+            Transaction History
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

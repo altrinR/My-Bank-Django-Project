@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBank - Transaction History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            width: 80%;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            color: #1e3a5f;
+        }
+
+        .summary {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .summary-box {
+            flex: 1;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8fafc;
+            box-shadow: 0 0 5px #ccc;
+        }
+
+        .summary-box h3 {
+            font-size: 16px;
+        }
+
+        .summary-box p {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .total-deposit {
+            color: green;
+        }
+
+        .total-withdraw {
+            color: red;
+        }
+
+        .current-balance {
+            color: #1e3a5f;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #1e3a5f;
+            color: white;
+            cursor: pointer;
+        }
+
+        .clear {
+            color: #1e3a5f;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #1e3a5f;
+            color: white;
+        }
+
+        .deposit {
+            color: green;
+            font-weight: bold;
+        }
+
+        .withdraw {
+            color: red;
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+            .summary {
+                flex-direction: column;
+            }
+
+            .card {
+                width: 95%;
+                padding: 10px;
+            }
+
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>MyBank - Transaction History</h2>
+
+    <!-- Summary Cards -->
+    <div class="summary">
+
+        <div class="summary-box">
+            <h3>Total Deposit</h3>
+            <p class="total-deposit">
+                ₹{{ total_deposit }}
+            </p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Total Withdraw</h3>
+            <p class="total-withdraw">
+                ₹{{ total_withdraw }}
+            </p>
+        </div>
+
+        <div class="summary-box">
+            <h3>Current Balance</h3>
+            <p class="current-balance">
+                ₹{{ current_balance }}
+            </p>
+        </div>
+
+    </div>
+
+    <form method="GET">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search amount..."
+            value="{{ request.GET.search }}"
+        >
+
+        <select name="type">
+            <option value="">All Transactions</option>
+            <option value="DEPOSIT" {% if request.GET.type == 'DEPOSIT' %}selected{% endif %}>Deposit</option>
+            <option value="WITHDRAW" {% if request.GET.type == 'WITHDRAW' %}selected{% endif %}>Withdraw</option>
+        </select>
+
+        <button type="submit">Search / Filter</button>
+
+        <a href="{% url 'transaction_history' %}" class="clear">
+            Clear
+        </a>
+    </form>
+
+    <table>
+        <tr>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Date</th>
+        </tr>
+
+        {% for transaction in transactions %}
+        <tr>
+            <td class="{% if transaction.transaction_type == 'DEPOSIT' %}deposit{% else %}withdraw{% endif %}">
+                {{ transaction.transaction_type }}
+            </td>
+
+            <td>₹{{ transaction.amount }}</td>
+
+            <td>{{ transaction.created_at }}</td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="3">No Transactions Found</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MyBank - View Balance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .balance-box {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000020;
+        }
+
+        h1 {
+            color: #123c75;
+        }
+
+        .amount {
+            color: green;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #123c75;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="balance-box">
+        <h1>MyBank</h1>
+        <h2>Account Balance</h2>
+
+        <p>Available Balance</p>
+
+        <p class="amount">
+            ₹ {{ account.balance }}
+        </p>
+
+        <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+    </div>
+
+</body>
+</html>
